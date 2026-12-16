@@ -123,7 +123,12 @@ void main() {
         break;
 
       case '2':
-        nextBookingId = bookFlight(flights, bookings, passengers, nextBookingId);
+        nextBookingId = bookFlight(
+          flights,
+          bookings,
+          passengers,
+          nextBookingId,
+        );
         break;
 
       case '3':
@@ -166,7 +171,12 @@ void viewAvailableFlights(List<Flight> flights) {
 }
 
 /// Books a flight for a passenger
-int bookFlight(List<Flight> flights, List<Booking> bookings, List<Passenger> passengers, int nextBookingId) {
+int bookFlight(
+  List<Flight> flights,
+  List<Booking> bookings,
+  List<Passenger> passengers,
+  int nextBookingId,
+) {
   print('\n${AppConstants.bookingTitle}');
 
   stdout.write(AppConstants.enterFlightIdPrompt);
@@ -241,8 +251,15 @@ int bookFlight(List<Flight> flights, List<Booking> bookings, List<Passenger> pas
   bookings.add(newBooking);
   selectedFlight.availableSeats -= 1; // Decrease available seats
 
-  print(AppConstants.bookingCreatedSuccess.replaceFirst('{0}', newBooking.id.toString()));
-  print('Flight: ${selectedFlight.flightNumber} | Passenger: $passengerName | Seat: $seatNumber | Price: \$${selectedFlight.ticketPrice}');
+  print(
+    AppConstants.bookingCreatedSuccess.replaceFirst(
+      '{0}',
+      newBooking.id.toString(),
+    ),
+  );
+  print(
+    'Flight: ${selectedFlight.flightNumber} | Passenger: $passengerName | Seat: $seatNumber | Price: \$${selectedFlight.ticketPrice}',
+  );
 
   return nextBookingId + 1;
 }
@@ -299,19 +316,28 @@ void cancelBooking(List<Booking> bookings, List<Flight> flights) {
     flight.availableSeats += 1;
   }
 
-  print(AppConstants.bookingCancelledSuccess.replaceFirst('{0}', bookingId.toString()));
+  print(
+    AppConstants.bookingCancelledSuccess.replaceFirst(
+      '{0}',
+      bookingId.toString(),
+    ),
+  );
   print('Refund amount: \$${bookingToCancel.totalPrice}');
 }
 
 /// Displays bookings for a specific passenger
-void viewPassengerBookings(List<Booking> bookings, List<Flight> flights, List<Passenger> passengers) {
+void viewPassengerBookings(
+  List<Booking> bookings,
+  List<Flight> flights,
+  List<Passenger> passengers,
+) {
   print('\n--- View My Bookings ---');
 
   stdout.write('Enter your email address: ');
   String? email = stdin.readLineSync() ?? '';
 
   Passenger? passenger = passengers.firstWhere(
-    (p) => p.name == email,
+    (p) => p.email == email,
     orElse: () => Passenger(
       id: 0,
       name: '',
@@ -339,7 +365,9 @@ void viewPassengerBookings(List<Booking> bookings, List<Flight> flights, List<Pa
       if (booking != null) {
         Flight? flight = findFlightById(flights, booking.flightId);
         if (flight != null) {
-          print('Booking #${booking.id} | Flight: ${flight.flightNumber} (${flight.airline}) | ${flight.departure} → ${flight.destination} | Seat: ${booking.seatNumber} | Status: ${booking.bookingStatus}');
+          print(
+            'Booking #${booking.id} | Flight: ${flight.flightNumber} (${flight.airline}) | ${flight.departure} → ${flight.destination} | Seat: ${booking.seatNumber} | Status: ${booking.bookingStatus}',
+          );
         }
       }
     }
